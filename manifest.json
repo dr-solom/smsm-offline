@@ -1,30 +1,36 @@
 {
+  "id": "/smsm-offline/",
   "name": "مذاكرة الاقتصاد — من غير نت",
   "short_name": "مذاكرة الاقتصاد",
   "description": "كتاب الاقتصاد الجزئي، امتحانات اختبر نفسك، ورموز القوانين — كلها من غير إنترنت.",
   "lang": "ar",
   "dir": "rtl",
-  "start_url": "./economics-offline.html",
-  "scope": "./",
+  "start_url": "https://dr-solom.github.io/smsm-offline/economics-offline.html",
+  "scope": "https://dr-solom.github.io/smsm-offline/",
   "display": "standalone",
+  "display_override": [
+    "standalone",
+    "minimal-ui"
+  ],
   "orientation": "portrait",
   "background_color": "#fffdf4",
   "theme_color": "#1f6b4f",
+  "prefer_related_applications": false,
   "icons": [
     {
-      "src": "./icon-192.png",
+      "src": "https://dr-solom.github.io/smsm-offline/icon-192.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "./icon-512.png",
+      "src": "https://dr-solom.github.io/smsm-offline/icon-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "./icon-512.png",
+      "src": "https://dr-solom.github.io/smsm-offline/icon-maskable-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"

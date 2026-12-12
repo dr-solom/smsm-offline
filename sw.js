@@ -1,5 +1,5 @@
 /* offline app worker: keeps the two pages on the phone so they open with no internet */
-const CACHE = 'smsm-offline-v1';
+const CACHE = 'smsm-offline-v2';
 const ASSETS = [
   './economics-offline.html',
   './smsm-exam.html',
@@ -7,6 +7,7 @@ const ASSETS = [
   './manifest-exam.json',
   './icon-192.png',
   './icon-512.png',
+  './icon-maskable-512.png',
   './'
 ];
 
