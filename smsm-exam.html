@@ -2298,5 +2298,26 @@ if ('serviceWorker' in navigator) {
   });
 }
 </script>
+
+<style>
+#pwa-install{position:fixed;inset-inline:12px;bottom:14px;z-index:99999;display:none;justify-content:center;font-family:"Noto Naskh Arabic","Segoe UI",Tahoma,Arial,sans-serif}
+#pwa-install button{width:100%;max-width:420px;font:inherit;font-size:15.5px;font-weight:900;padding:13px 16px;border-radius:14px;border:2px solid #1f6b4f;background:#1f6b4f;color:#fff;box-shadow:0 6px 18px rgba(0,0,0,.18)}
+</style>
+<div id="pwa-install"><button type="button" id="pwa-install-btn">ثبّت الصفحة على الشاشة الرئيسية</button></div>
+<script>
+(function(){
+  var box = document.getElementById('pwa-install'), btn = document.getElementById('pwa-install-btn'), deferred = null;
+  window.addEventListener('beforeinstallprompt', function (e) {
+    e.preventDefault(); deferred = e;
+    box.style.display = 'flex';
+  });
+  btn.addEventListener('click', function () {
+    if (!deferred) { box.style.display = 'none'; return; }
+    deferred.prompt();
+    deferred.userChoice.then(function () { box.style.display = 'none'; deferred = null; });
+  });
+  window.addEventListener('appinstalled', function () { box.style.display = 'none'; });
+})();
+</script>
 </body>
 </html>
