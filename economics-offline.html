@@ -510,6 +510,11 @@ a { color: inherit; text-decoration: none; }
 .symlink:active{background:#17533d}
 .fm.ar{direction:rtl;text-align:start;unicode-bidi:plaintext;font-family:inherit;font-size:15px}
 </style>
+<link rel="manifest" href="./manifest.json">
+<meta name="theme-color" content="#1f6b4f">
+<link rel="apple-touch-icon" href="./icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="مذاكرة الاقتصاد">
 </head><body>
 <nav id="sfnav" aria-label="أقسام الملف">
 <button type="button" data-v="book" aria-pressed="true">الكتاب</button>
@@ -3048,5 +3053,14 @@ react/cjs/react-jsx-runtime.production.js:
   window.addEventListener('hashchange', function(){ show((location.hash||'').replace('#','')); });
   show((location.hash||'').replace('#','') || 'book');
 })();
+</script>
+
+<script>
+/* installable offline app: keep this page on the phone so it opens with no internet */
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('./sw.js', { scope: './' }).catch(function () {});
+  });
+}
 </script>
 </body></html>
