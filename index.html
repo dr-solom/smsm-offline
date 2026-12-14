@@ -21,9 +21,7 @@ a.card span{font-size:14px;color:#5b4d3c}
 <a class="card" href="smsm-exam.html"><b>اختبر نفسك — الاقتصاد الجزئي</b><span>امتحان على الفصل أو شامل، مع الشرح بعد كل إجابة والتقرير</span></a>
 <p class="small">الملفات بتتحفظ على جهازك أول مرة تفتحها، وبعدها بتشتغل على الطيران.</p>
 </div>
-<script>
-if ('serviceWorker' in navigator) { window.addEventListener('load', function () { navigator.serviceWorker.register('./sw.js', { scope: './' }).catch(function () {}); }); }
-</script>
+
 
 <style>
 #pwa-install{position:fixed;inset-inline:12px;bottom:14px;z-index:99999;display:none;justify-content:center;font-family:"Noto Naskh Arabic","Segoe UI",Tahoma,Arial,sans-serif}
@@ -44,5 +42,41 @@ if ('serviceWorker' in navigator) { window.addEventListener('load', function () 
   });
   window.addEventListener('appinstalled', function () { box.style.display = 'none'; });
 })();
+</script>
+
+<script>
+/* offline app: keep this page on the phone, and say so plainly if anything could not be stored */
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('./sw.js', { scope: './' }).then(function (reg) { try { reg.update(); } catch (e) {} }).catch(function () {});
+    var banner = null;
+    function show(msg) {
+      if (banner) { banner.textContent = msg; return; }
+      banner = document.createElement('div');
+      banner.id = 'pwa-status';
+      banner.setAttribute('role', 'status');
+      banner.style.cssText = 'position:fixed;inset-inline:10px;bottom:66px;z-index:99998;background:#fff3cd;color:#5b4d3c;border:2px solid #c9a227;border-radius:12px;padding:10px 12px;font-family:"Noto Naskh Arabic",Tahoma,sans-serif;font-size:14px;line-height:1.7;box-shadow:0 4px 14px rgba(0,0,0,.15)';
+      banner.textContent = msg;
+      document.body.appendChild(banner);
+    }
+    function ask() {
+      var sw = navigator.serviceWorker.controller;
+      if (!sw) return;
+      var ch = new MessageChannel();
+      ch.port1.onmessage = function (e) {
+        var s = e.data || {};
+        if (s.ok) { if (banner) { banner.remove(); banner = null; } return; }
+        if (s.error) {
+          show('مش قادر أحفظ الصفحة على الجهاز (مساحة التخزين قليلة أو المتصفح مانع الحفظ). افتح الصفحة والنت شغال تاني عشان تتحفظ.');
+        } else {
+          show('فيه أجزاء لسه مش متخزنة على الجهاز. افتح الصفحة والنت شغال شوية عشان تكتمل.');
+        }
+      };
+      try { sw.postMessage({ type: 'status' }, [ch.port2]); } catch (e) {}
+    }
+    navigator.serviceWorker.ready.then(ask);
+    navigator.serviceWorker.addEventListener('controllerchange', ask);
+  });
+}
 </script>
 </body></html>
